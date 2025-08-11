@@ -50,7 +50,7 @@ impl InterfacePixelFormat<u8> for Rgb565 {
     async fn send_pixels<DI: DisplayInterface<Word=u8>>(di: &mut DI, pixels: impl IntoIterator<Item=Self>) -> Result<(), DI::Error> {
         di.write_pixels(
             pixels.into_iter().map(rgb565_to_bytes)
-        )
+        ).await
     }
 
     async fn send_repeated_pixels<DI: DisplayInterface<Word=u8>>(di: &mut DI, pixel: Self, count: u32) -> Result<(), DI::Error> {
@@ -77,7 +77,7 @@ impl InterfacePixelFormat<u8> for Rgb666 {
 impl InterfacePixelFormat<u16> for Rgb565 {
     async fn send_pixels<DI: DisplayInterface<Word=u16>>(di: &mut DI, pixels: impl IntoIterator<Item=Self>) -> Result<(), DI::Error> {
         di.write_pixels(
-            pixels.into_iter().map(rgb565_to_bytes)
+            pixels.into_iter().map(rgb565_to_u16)
         ).await
     }
 

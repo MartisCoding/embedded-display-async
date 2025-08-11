@@ -9,7 +9,8 @@ mod interface;
 mod models;
 mod options;
 
-
+pub use interface::DisplayInterface;
+pub use models::Model;
 
 pub struct Display<DI, MODEL, RST>
 where
